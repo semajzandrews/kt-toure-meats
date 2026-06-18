@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>K &amp; T Toure Meats · Fresh Cut Daily · Butcher in City of Orange, NJ</title>
+<meta name="description" content="K & T Toure Meats is a family butcher at 200 Main St, City of Orange, NJ. Fresh beef, lamb, goat and poultry cut to order every day. Open 7:30 AM to 8 PM, seven days a week." />
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=khand@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f3ead7;
+    --paper-2:#ece0c7;
+    --cream:#f8f2e4;
+    --oxblood:#5e1119;
+    --oxblood-deep:#430c11;
+    --maroon:#7a1f24;
+    --charcoal:#241d1b;
+    --charcoal-soft:#34292620;
+    --ink:#2a211f;
+    --ink-soft:#5a4b46;
+    --gold:#c98a3c;
+    --line:#cdbf9f;
+    --shadow:0 18px 48px -22px rgba(40,18,18,.55);
+    --maxw:1180px;
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Satoshi",system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* butcher-paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:
+      radial-gradient(circle at 18% 30%, rgba(94,17,25,.05) 0 1px, transparent 1px),
+      radial-gradient(circle at 72% 64%, rgba(40,33,31,.045) 0 1px, transparent 1px);
+    background-size:7px 7px, 11px 11px;
+  }
+  h1,h2,h3,.display{font-family:"Khand",sans-serif;font-weight:600;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px;position:relative;z-index:1}
+  .eyebrow{
+    font-family:"Khand",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.28em;
+    font-size:.74rem;color:var(--maroon);display:inline-flex;align-items:center;gap:.6rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--gold)}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;font-family:"Khand",sans-serif;font-weight:600;
+    text-transform:uppercase;letter-spacing:.06em;font-size:1rem;padding:.78rem 1.5rem;border-radius:999px;
+    background:var(--oxblood);color:var(--cream);border:1.5px solid var(--oxblood);
+    transition:transform .25s ease, background .25s ease, box-shadow .25s ease;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);background:var(--maroon);box-shadow:var(--shadow)}
+  .btn.ghost{background:transparent;color:var(--oxblood);border-color:var(--oxblood)}
+  .btn.ghost:hover{background:var(--oxblood);color:var(--cream)}
+  .btn svg{width:17px;height:17px}
+
+  /* ---------- NAV ---------- */
+  header.nav{position:sticky;top:0;z-index:60;background:rgba(243,234,215,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:.65rem}
+  .brand .mark{
+    width:38px;height:38px;border-radius:9px;background:var(--oxblood);color:var(--cream);
+    display:grid;place-items:center;font-family:"Khand",sans-serif;font-weight:700;font-size:1.18rem;
+    box-shadow:inset 0 0 0 1.5px rgba(201,138,60,.55);flex:none;
+  }
+  .brand b{font-family:"Khand",sans-serif;font-weight:600;font-size:1.32rem;letter-spacing:.02em;line-height:.95;text-transform:uppercase}
+  .brand span{display:block;font-family:"Satoshi";font-size:.62rem;letter-spacing:.24em;color:var(--ink-soft);text-transform:uppercase;font-weight:500;margin-top:2px}
+  .nav-links{display:flex;align-items:center;gap:1.9rem}
+  .nav-links a{font-family:"Khand",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.06em;
+    font-size:1.02rem;color:var(--ink);position:relative;padding:2px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-3px;width:0;height:2px;background:var(--gold);transition:width .28s ease}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:.85rem}
+  .call-pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--oxblood);color:var(--cream);
+    padding:.55rem 1.1rem;border-radius:999px;font-family:"Khand",sans-serif;font-weight:600;letter-spacing:.04em;
+    font-size:1rem;transition:background .25s,transform .25s}
+  .call-pill:hover{background:var(--maroon);transform:translateY(-1px)}
+  .call-pill svg{width:16px;height:16px}
+  .call-icon{display:none}
+  @media(max-width:860px){
+    .nav-links{display:none}
+    .call-pill .num{display:none}
+    .call-pill{padding:0;width:46px;height:46px;justify-content:center;border-radius:50%}
+    .call-pill svg{width:18px;height:18px}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.4rem,5vw,4rem);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3.2rem);align-items:center}
+  .hero h1{font-size:clamp(3rem,9vw,6.3rem);color:var(--charcoal);font-weight:700}
+  .hero h1 .red{color:var(--oxblood);display:block}
+  .hero .lead{margin:1.3rem 0 1.7rem;font-size:clamp(1.02rem,2.4vw,1.18rem);color:var(--ink-soft);max-width:34ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+  .hero-stats{display:flex;gap:1.8rem;margin-top:2.1rem;flex-wrap:wrap}
+  .hero-stats .s b{font-family:"Khand",sans-serif;font-size:1.9rem;font-weight:700;color:var(--oxblood);display:block;line-height:1}
+  .hero-stats .s span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .hero-media{position:relative}
+  .hero-media .frame{
+    position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid rgba(67,12,17,.25);aspect-ratio:4/5;background:var(--charcoal);
+  }
+  .hero-media .frame img{width:100%;height:100%;object-fit:cover}
+  .hero-media .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(40,18,18,.45))}
+  .hero-tag{
+    position:absolute;left:-14px;bottom:26px;background:var(--cream);color:var(--charcoal);
+    padding:.7rem 1rem;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);
+    display:flex;align-items:center;gap:.6rem;z-index:2;max-width:78%;
+  }
+  .hero-tag .dot{width:9px;height:9px;border-radius:50%;background:#2faf5a;box-shadow:0 0 0 4px rgba(47,175,90,.18);flex:none}
+  .hero-tag b{font-family:"Khand",sans-serif;font-size:1.02rem;text-transform:uppercase;letter-spacing:.04em;display:block;line-height:1.05}
+  .hero-tag small{font-size:.72rem;color:var(--ink-soft)}
+
+  /* status pill */
+  .status{display:inline-flex;align-items:center;gap:.55rem;background:#fff8ea;border:1px solid var(--line);
+    border-radius:999px;padding:.42rem .95rem;font-size:.82rem;font-weight:500;color:var(--ink);margin-bottom:1.25rem}
+  .status .led{width:9px;height:9px;border-radius:50%;background:#9aa0a6}
+  .status.open .led{background:#2faf5a;box-shadow:0 0 0 4px rgba(47,175,90,.16);animation:pulse 2.4s infinite}
+  .status.closed .led{background:#c0392b;box-shadow:0 0 0 4px rgba(192,57,43,.14)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(47,175,90,.16)}50%{box-shadow:0 0 0 7px rgba(47,175,90,.04)}}
+
+  /* marquee strip */
+  .strip{background:var(--oxblood);color:var(--cream);overflow:hidden;border-block:1px solid var(--oxblood-deep)}
+  .strip-track{display:flex;gap:2.6rem;white-space:nowrap;padding:.7rem 0;animation:scroll 30s linear infinite;width:max-content}
+  .strip-track span{font-family:"Khand",sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:1rem;display:inline-flex;align-items:center;gap:2.6rem;opacity:.92}
+  .strip-track span::after{content:"✦";color:var(--gold)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.strip-track{animation:none}}
+
+  /* section base */
+  section{position:relative;z-index:1}
+  .pad{padding:clamp(3.4rem,8vw,6rem) 0}
+  .sec-head{max-width:62ch}
+  .sec-head h2{font-size:clamp(2.1rem,6vw,3.5rem);color:var(--charcoal);margin:.7rem 0 .55rem}
+  .sec-head p{color:var(--ink-soft);font-size:1.04rem}
+
+  /* ---------- CUTS SELECTOR ---------- */
+  #cuts{background:var(--charcoal);color:var(--cream)}
+  #cuts .eyebrow{color:var(--gold)}
+  #cuts .eyebrow::before{background:var(--gold)}
+  #cuts h2{color:var(--cream)}
+  #cuts .sec-head p{color:#d8cbb6}
+  .cuts-layout{display:grid;grid-template-columns:1fr;gap:2rem;margin-top:2.4rem}
+  .cuts-tabs{display:flex;flex-wrap:wrap;gap:.6rem}
+  .cut-tab{
+    font-family:"Khand",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1.04rem;font-weight:500;
+    padding:.5rem 1.15rem;border-radius:999px;border:1.5px solid rgba(243,234,215,.28);
+    background:transparent;color:var(--cream);cursor:pointer;transition:all .25s ease;
+  }
+  .cut-tab:hover{border-color:var(--gold)}
+  .cut-tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--charcoal)}
+  .cuts-board{display:grid;grid-template-columns:1.25fr 1fr;gap:1.6rem;align-items:stretch}
+  .cuts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.85rem;align-content:start}
+  .cut{
+    text-align:left;border:1px solid rgba(243,234,215,.16);background:rgba(243,234,215,.04);
+    border-radius:12px;padding:.95rem 1rem;cursor:pointer;transition:all .22s ease;color:var(--cream);
+    position:relative;overflow:hidden;
+  }
+  .cut::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .25s ease}
+  .cut:hover,.cut.active{background:rgba(201,138,60,.14);border-color:var(--gold)}
+  .cut.active::before,.cut:hover::before{transform:scaleY(1)}
+  .cut .nm{font-family:"Khand",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:1.14rem;display:block;line-height:1.05}
+  .cut .tg{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .cut-detail{
+    border-radius:14px;overflow:hidden;border:1px solid rgba(243,234,215,.18);background:rgba(243,234,215,.05);
+    display:flex;flex-direction:column;min-height:340px;
+  }
+  .cut-detail .ph{aspect-ratio:16/11;overflow:hidden;background:#1a1413;position:relative}
+  .cut-detail .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .cut-detail:hover .ph img{transform:scale(1.04)}
+  .cut-detail .body{padding:1.3rem 1.4rem 1.5rem;flex:1;display:flex;flex-direction:column}
+  .cut-detail .body h3{font-size:1.7rem;color:var(--cream);margin-bottom:.2rem}
+  .cut-detail .body .kind{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.7rem}
+  .cut-detail .body p{color:#dccdb6;font-size:.98rem;flex:1}
+  .counter-note{
+    margin-top:1.1rem;display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--cream);
+    background:rgba(94,17,25,.4);border:1px solid rgba(201,138,60,.4);border-radius:10px;padding:.6rem .8rem;
+  }
+  .counter-note svg{width:16px;height:16px;color:var(--gold);flex:none}
+  @media(max-width:760px){.cuts-board{grid-template-columns:1fr}.cuts-grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- FRESH / TRUST ---------- */
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem}
+  .tcard{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem 1.5rem;
+    box-shadow:0 10px 30px -24px rgba(40,18,18,.5);transition:transform .3s ease,box-shadow .3s ease}
+  .tcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .tcard .ic{width:46px;height:46px;border-radius:11px;background:var(--oxblood);color:var(--cream);display:grid;place-items:center;margin-bottom:1rem}
+  .tcard .ic svg{width:23px;height:23px}
+  .tcard h3{font-size:1.4rem;color:var(--charcoal);margin-bottom:.35rem}
+  .tcard p{color:var(--ink-soft);font-size:.96rem}
+
+  /* feature split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center;margin-top:3.4rem}
+  .split.rev .media{order:2}
+  .split .media{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(67,12,17,.18);aspect-ratio:5/4}
+  .split .media img{width:100%;height:100%;object-fit:cover}
+  .split h3{font-size:clamp(1.8rem,4.5vw,2.6rem);color:var(--charcoal);margin-bottom:.7rem}
+  .split p{color:var(--ink-soft);margin-bottom:1rem}
+  .checks{list-style:none;display:grid;gap:.55rem;margin:1.2rem 0}
+  .checks li{display:flex;gap:.6rem;align-items:flex-start;font-size:.98rem;color:var(--ink)}
+  .checks li svg{width:18px;height:18px;color:var(--oxblood);flex:none;margin-top:3px}
+
+  /* photo band */
+  .band{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+  .band figure{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1}
+  .band figure:first-child{grid-row:span 2;aspect-ratio:auto}
+  .band img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease;filter:saturate(1.02)}
+  .band figure:hover img{transform:scale(1.06)}
+  .band figcaption{position:absolute;left:10px;bottom:8px;font-family:"Khand",sans-serif;text-transform:uppercase;
+    letter-spacing:.06em;font-size:.82rem;color:var(--cream);text-shadow:0 1px 6px rgba(0,0,0,.6);z-index:2}
+  .band figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(20,12,12,.55))}
+  @media(max-width:680px){.band{grid-template-columns:1fr 1fr}.band figure:first-child{grid-row:auto;aspect-ratio:1}}
+
+  /* ---------- HOURS + MAP ---------- */
+  #visit{background:var(--oxblood-deep);color:var(--cream)}
+  #visit .eyebrow{color:var(--gold)}#visit .eyebrow::before{background:var(--gold)}
+  #visit h2{color:var(--cream)}
+  .visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.6rem,4vw,3rem);margin-top:2.4rem;align-items:stretch}
+  .hours-card{background:rgba(243,234,215,.05);border:1px solid rgba(243,234,215,.16);border-radius:var(--r);padding:1.8rem}
+  .hours-card .status{background:rgba(243,234,215,.07);border-color:rgba(243,234,215,.18);color:var(--cream)}
+  .hrow{display:flex;justify-content:space-between;align-items:center;padding:.62rem 0;border-bottom:1px dashed rgba(243,234,215,.16);font-size:.98rem}
+  .hrow:last-of-type{border-bottom:none}
+  .hrow.today{color:var(--gold);font-weight:600}
+  .hrow .day{font-family:"Khand",sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:1.06rem}
+  .hours-card .addr{margin-top:1.2rem;font-size:.95rem;color:#e6dac4;display:flex;gap:.55rem;align-items:flex-start}
+  .hours-card .addr svg{width:18px;height:18px;color:var(--gold);flex:none;margin-top:2px}
+  .hours-card .btn{margin-top:1.4rem;width:100%;justify-content:center}
+  .map-frame{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid rgba(243,234,215,.18);min-height:380px;box-shadow:var(--shadow)}
+  .map-frame iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:none}
+  .map-frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(94,17,25,.10),transparent 30%,transparent 78%,rgba(67,12,17,.42));mix-blend-mode:multiply}
+  @media(max-width:820px){.visit-grid{grid-template-columns:1fr}.map-frame{min-height:340px;aspect-ratio:3/4}}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--charcoal);color:var(--cream);padding:3.2rem 0 1.6rem;position:relative;z-index:1}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+  .foot-brand .brand b{color:var(--cream)}
+  .foot-brand p{color:#c8b9a4;font-size:.94rem;margin-top:1rem;max-width:34ch}
+  .foot-col h4{font-family:"Khand",sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;color:var(--gold);margin-bottom:.9rem}
+  .foot-col a,.foot-col p{display:block;color:#d6c8b3;font-size:.95rem;margin-bottom:.5rem;transition:color .2s}
+  .foot-col a:hover{color:var(--cream)}
+  .foot-cta{margin-top:.4rem}
+  .foot-bottom{margin-top:2.6rem;padding-top:1.3rem;border-top:1px solid rgba(243,234,215,.14);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#b6a791}
+  .foot-bottom a.credit{color:#e9dcc6;border-bottom:1px solid var(--gold);padding-bottom:1px}
+  .foot-bottom a.credit:hover{color:var(--gold)}
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr;gap:1.8rem}}
+
+  /* ---------- mobile / responsive ---------- */
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-media{order:-1;max-width:440px}
+    .trust-grid{grid-template-columns:1fr}
+    .split,.split.rev{grid-template-columns:1fr}
+    .split.rev .media{order:-1}
+    .hero h1{font-size:clamp(2.8rem,13vw,4.4rem)}
+  }
+  @media(max-width:420px){
+    .wrap{padding:0 16px}
+    .hero-stats{gap:1.2rem}
+    .cuts-grid{grid-template-columns:1fr}
+    .hero-tag{left:8px;max-width:88%}
+  }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  :focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="K and T Toure Meats home">
+      <span class="mark">KT</span>
+      <span><b>Toure Meats</b><span>K &amp; T · City of Orange</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#cuts">The Cuts</a>
+      <a href="#fresh">Fresh Daily</a>
+      <a href="#gallery">The Counter</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="call-pill" href="tel:+18622529410" aria-label="Call K and T Toure Meats at 862 252 9410">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="num">(862) 252-9410</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span id="statusPill" class="status"><span class="led"></span><span id="statusText">Checking hours…</span></span>
+      <p class="eyebrow">Family Butcher · 200 Main St</p>
+      <h1>Cut Fresh<span class="red">Every Day.</span></h1>
+      <p class="lead">K &amp; T Toure Meats is your neighborhood butcher on Main Street in the City of Orange. Beef, lamb, goat and poultry, broken down by hand and trimmed exactly the way you cook it.</p>
+      <div class="hero-cta">
+        <a class="btn" href="tel:+18622529410">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call the Counter
+        </a>
+        <a class="btn ghost" href="#cuts">Browse the Cuts</a>
+      </div>
+      <div class="hero-stats">
+        <div class="s"><b>7 Days</b><span>Open every day</span></div>
+        <div class="s"><b>To Order</b><span>Custom cuts</span></div>
+        <div class="s"><b>3.9★</b><span>Google, 9 reviews</span></div>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <div class="frame">
+        <img src="https://images.pexels.com/photos/3997609/pexels-photo-3997609.jpeg?auto=compress&cs=tinysrgb&w=1100"
+             alt="Thick beef steaks searing over open coals and flame at the butcher's grill" loading="eager" />
+      </div>
+      <div class="hero-tag">
+        <span class="dot"></span>
+        <span><b>Fresh case daily</b><small>Ask what came in this morning</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Beef</span><span>Lamb</span><span>Goat</span><span>Poultry</span><span>Cut To Order</span><span>Family Owned</span>
+    <span>Beef</span><span>Lamb</span><span>Goat</span><span>Poultry</span><span>Cut To Order</span><span>Family Owned</span>
+  </div>
+</div>
+
+<!-- CUTS SELECTOR -->
+<section id="cuts" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Counter</span>
+      <h2>Pick a cut, we&rsquo;ll handle the rest</h2>
+      <p>Choose a category, then tap a cut to see how we work it. Want it thicker, thinner, cubed, ground or cleaned a certain way? Just say so at the counter.</p>
+    </div>
+
+    <div class="cuts-layout reveal">
+      <div class="cuts-tabs" role="tablist" aria-label="Meat categories">
+        <button class="cut-tab" role="tab" aria-selected="true" data-cat="beef">Beef</button>
+        <button class="cut-tab" role="tab" aria-selected="false" data-cat="lamb">Lamb</button>
+        <button class="cut-tab" role="tab" aria-selected="false" data-cat="goat">Goat</button>
+        <button class="cut-tab" role="tab" aria-selected="false" data-cat="poultry">Poultry</button>
+      </div>
+
+      <div class="cuts-board">
+        <div class="cuts-grid" id="cutsGrid"><!-- buttons injected --></div>
+
+        <article class="cut-detail" id="cutDetail" aria-live="polite">
+          <div class="ph"><img id="cutImg" src="" alt="" /></div>
+          <div class="body">
+            <span class="kind" id="cutKind"></span>
+            <h3 id="cutName"></h3>
+            <p id="cutDesc"></p>
+            <div class="counter-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span id="cutNote"></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRESH / TRUST -->
+<section id="fresh" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why Locals Come Back</span>
+      <h2>Fresh daily. Custom orders. A butcher who knows your name.</h2>
+      <p>No shrink wrap from a warehouse. The case is filled fresh, and what you do not see, we will cut for you while you wait.</p>
+    </div>
+
+    <div class="trust-grid">
+      <div class="tcard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M5 8l7 4 7-4"/><path d="M5 8v8l7 4 7-4V8"/></svg></div>
+        <h3>Fresh, Not Frozen</h3>
+        <p>Our case is built fresh through the day. Ask what came in this morning and we will point you to the best of it.</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 19 9l-9.5 9.5L4 19l.5-5.5z"/><path d="m4 19 1.5-1.5"/></svg></div>
+        <h3>Cut To Order</h3>
+        <p>Thick chops, thin slices, cubes for stew, clean trim or fresh ground. Tell us how you cook and we cut it to match.</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Family &amp; Community</h3>
+        <p>A neighborhood shop on Main Street. We get to know how your family eats, from a weeknight dinner to a whole goat for a celebration.</p>
+      </div>
+    </div>
+
+    <!-- SPLIT 1 -->
+    <div class="split reveal">
+      <div class="media"><img src="https://images.pexels.com/photos/5774150/pexels-photo-5774150.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Fresh red meat cuts laid on a wooden board beside onion and aromatics, ready for trimming" loading="lazy" /></div>
+      <div>
+        <span class="eyebrow">Bulk &amp; Special Orders</span>
+        <h3>Feeding a crowd? Order ahead.</h3>
+        <p>Holidays, family gatherings and celebrations call for more than the case holds. Give us a call and we will set aside exactly what you need.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Whole and half lamb or goat, broken down your way</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Party trays of marinated cuts and skewers</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Fresh ground beef in the quantity you want</li>
+        </ul>
+        <a class="btn" href="tel:+18622529410">Call to Pre-Order</a>
+      </div>
+    </div>
+
+    <!-- SPLIT 2 -->
+    <div class="split rev reveal">
+      <div class="media"><img src="https://images.pexels.com/photos/9986228/pexels-photo-9986228.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Butcher in an apron working fresh ingredients on a cutting board at the counter" loading="lazy" /></div>
+      <div>
+        <span class="eyebrow">How We Source</span>
+        <h3>Honest meat, prepared by hand.</h3>
+        <p>We keep it simple. Quality cuts, an honest scale, and someone behind the counter who actually knows the product and is happy to recommend what is best today.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Trimmed and cleaned the way you ask</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Questions about preparation? Just ask</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Call ahead and we will have it ready at the counter</li>
+        </ul>
+        <p style="font-size:.86rem;color:var(--ink-soft)">Have a specific preparation requirement? Give us a call and ask, we are glad to walk you through what we offer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY BAND -->
+<section id="gallery" class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:1.8rem">
+      <span class="eyebrow">From The Case</span>
+      <h2>What the counter looks like</h2>
+    </div>
+    <div class="band reveal">
+      <figure><img src="https://images.pexels.com/photos/65175/pexels-photo-65175.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bone-in beef ribeye resting on butcher paper with fresh rosemary and peppercorns" loading="lazy" /><figcaption>Bone-in beef</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/2233729/pexels-photo-2233729.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Marinated meat skewers cooking over an open grill" loading="lazy" /><figcaption>Skewers</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/106343/pexels-photo-106343.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Grilled seasoned chicken pieces served on a platter with greens" loading="lazy" /><figcaption>Poultry</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Juicy burger made with fresh ground beef on a sesame bun" loading="lazy" /><figcaption>Fresh ground</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Sliced cooked steak plated with hand-cut fries on a rustic table" loading="lazy" /><figcaption>On the plate</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT / HOURS / MAP -->
+<section id="visit" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Find Us</span>
+      <h2>Open seven days on Main Street</h2>
+      <p>Right on Main Street in the City of Orange. Stop in for the case or call ahead and we will have your order trimmed and bagged.</p>
+    </div>
+
+    <div class="visit-grid">
+      <div class="hours-card reveal">
+        <span id="statusPill2" class="status"><span class="led"></span><span id="statusText2">Checking hours…</span></span>
+        <div id="hoursList"></div>
+        <p class="addr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>200 Main St, City of Orange, NJ 07050</span>
+        </p>
+        <a class="btn" href="https://www.google.com/maps?q=200+Main+St,+City+of+Orange,+NJ+07050" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+
+      <div class="map-frame reveal">
+        <iframe
+          title="K and T Toure Meats location, 200 Main St, City of Orange, NJ 07050"
+          src="https://www.google.com/maps?q=200+Main+St,+City+of+Orange,+NJ+07050&z=16&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="K and T Toure Meats">
+          <span class="mark">KT</span>
+          <span><b>Toure Meats</b><span>K &amp; T · City of Orange</span></span>
+        </a>
+        <p>A family butcher on Main Street, cutting fresh beef, lamb, goat and poultry to order, seven days a week.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <p>200 Main St<br/>City of Orange, NJ 07050</p>
+        <a href="https://www.google.com/maps?q=200+Main+St,+City+of+Orange,+NJ+07050" target="_blank" rel="noopener">Get Directions</a>
+        <p id="footHours">Open 7:30 AM – 8 PM daily</p>
+      </div>
+      <div class="foot-col">
+        <h4>The Counter</h4>
+        <a href="tel:+18622529410">(862) 252-9410</a>
+        <a href="#cuts">The Cuts</a>
+        <a href="#fresh">Fresh Daily</a>
+        <a class="call-pill foot-cta" href="tel:+18622529410" style="margin-top:.6rem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="num">Call Now</span>
+        </a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> K &amp; T Toure Meats · City of Orange, NJ</span>
+      <span>Site built by <a class="credit" href="https://bysemaj.com" target="_blank" rel="noopener">bysemaj.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- HOURS + OPEN/CLOSED (America/New_York) ---------- */
+(function(){
+  // Sun-Sat 7:30 AM - 8:00 PM every day
+  var OPEN_MIN = 7*60+30, CLOSE_MIN = 20*60; // 7:30 - 20:00
+  var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+  function nyNow(){
+    var s = new Date().toLocaleString("en-US",{timeZone:"America/New_York"});
+    return new Date(s);
+  }
+  function fmt(min){
+    var h=Math.floor(min/60), m=min%60, ap=h>=12?"PM":"AM";
+    var hh=h%12; if(hh===0) hh=12;
+    return hh+(m?":"+String(m).padStart(2,"0"):"")+" "+ap;
+  }
+  var now = nyNow();
+  var dow = now.getDay();
+  var cur = now.getHours()*60+now.getMinutes();
+  var isOpen = cur>=OPEN_MIN && cur<CLOSE_MIN;
+
+  var label;
+  if(isOpen){
+    label = (CLOSE_MIN-cur<=60) ? "Open · closes "+fmt(CLOSE_MIN) : "Open now · until "+fmt(CLOSE_MIN);
+  } else if(cur<OPEN_MIN){
+    label = "Closed · opens "+fmt(OPEN_MIN);
+  } else {
+    label = "Closed · opens 7:30 AM tomorrow";
+  }
+
+  ["statusPill","statusPill2"].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    el.classList.add(isOpen?"open":"closed");
+  });
+  var t1=document.getElementById("statusText"), t2=document.getElementById("statusText2");
+  if(t1)t1.textContent=label; if(t2)t2.textContent=label;
+
+  // hours list (all days same)
+  var list=document.getElementById("hoursList");
+  if(list){
+    days.forEach(function(d,i){
+      var row=document.createElement("div");
+      row.className="hrow"+(i===dow?" today":"");
+      row.innerHTML='<span class="day">'+d+(i===dow?' · Today':'')+'</span><span>'+fmt(OPEN_MIN)+' – '+fmt(CLOSE_MIN)+'</span>';
+      list.appendChild(row);
+    });
+  }
+  var fh=document.getElementById("footHours");
+  if(fh) fh.textContent="Open "+fmt(OPEN_MIN)+" – "+fmt(CLOSE_MIN)+" daily";
+})();
+
+/* ---------- CUTS SELECTOR ---------- */
+(function(){
+  var DATA = {
+    beef: [
+      {nm:"Ribeye", tg:"Steak", img:"https://images.pexels.com/photos/65175/pexels-photo-65175.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Bone-in beef ribeye on butcher paper with rosemary", desc:"Rich and marbled, our go-to steak. We cut it to the thickness you want, bone-in or boneless, ready for a hot pan or the grill.", note:"Ask for it thick-cut or thin for a quick sear."},
+      {nm:"Stew Beef", tg:"Cubed", img:"https://images.pexels.com/photos/618775/pexels-photo-618775.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Raw beef portion on a wooden cutting board", desc:"Cut and cubed for slow-cooked stews, pepper soup and braises. Trimmed the way you like, so it goes straight into the pot.", note:"Tell us your dish and we size the cubes to match."},
+      {nm:"Fresh Ground", tg:"Ground", img:"https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Burger made with fresh ground beef on a sesame bun", desc:"Ground fresh in the shop, not pulled from a sealed tube. Great for burgers, meatballs and weeknight dinners.", note:"Want a leaner or richer grind? Just say the word."},
+      {nm:"Short Ribs", tg:"On the bone", img:"https://images.pexels.com/photos/3997609/pexels-photo-3997609.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Beef cooking over open coals and flame", desc:"Meaty ribs built for low and slow cooking or the grill. We cut them English or flanken style to your liking.", note:"Doing a big cook? Call ahead so we set enough aside."}
+    ],
+    lamb: [
+      {nm:"Lamb Chops", tg:"Chops", img:"https://images.pexels.com/photos/5774150/pexels-photo-5774150.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Fresh red meat cuts on a board with aromatics", desc:"Tender chops cut to the thickness you prefer, frenched or left rustic. Perfect for a quick, special dinner.", note:"Frenched for presentation? Ask and we trim them."},
+      {nm:"Lamb Shoulder", tg:"Roast / cubed", img:"https://images.pexels.com/photos/618775/pexels-photo-618775.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Raw cut of meat ready for portioning", desc:"A flavorful, forgiving cut. Take it whole to roast, or have us cube it for curries and slow-cooked stews.", note:"We can bone it out or leave it on, your call."},
+      {nm:"Whole / Half Lamb", tg:"Bulk", img:"https://images.pexels.com/photos/2233729/pexels-photo-2233729.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Marinated lamb skewers grilling over fire", desc:"For celebrations and gatherings. We break down a whole or half lamb into exactly the cuts you want.", note:"Call ahead to place a whole or half lamb order."}
+    ],
+    goat: [
+      {nm:"Goat, Cut for Stew", tg:"Cubed", img:"https://images.pexels.com/photos/5774150/pexels-photo-5774150.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Fresh meat portioned on a wooden board with vegetables", desc:"Bone-in or boneless, cut to size for goat pepper soup, curry goat and slow braises that the whole family gathers for.", note:"Bone-in adds flavor to the broth. Ask for what suits your dish."},
+      {nm:"Goat Shoulder &amp; Leg", tg:"Roast", img:"https://images.pexels.com/photos/618775/pexels-photo-618775.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Raw roast cut on a butcher's board", desc:"Larger cuts for roasting and big-batch cooking. We portion them however your recipe calls for.", note:"Tell us how you cook it and we cut accordingly."},
+      {nm:"Whole / Half Goat", tg:"Bulk", img:"https://images.pexels.com/photos/3997609/pexels-photo-3997609.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Seasoned meat cooking over an open flame grill", desc:"For a celebration that calls for the whole animal. Order ahead and we will break it down to your specifications.", note:"Whole and half goat are special order, call to arrange."}
+    ],
+    poultry: [
+      {nm:"Whole Chicken", tg:"Whole bird", img:"https://images.pexels.com/photos/106343/pexels-photo-106343.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Seasoned grilled chicken pieces on a platter", desc:"Fresh whole chickens, cleaned and ready to roast. We will quarter or cut it up for you at no fuss.", note:"Want it cut into eighths? We will do it while you wait."},
+      {nm:"Chicken Pieces", tg:"Portioned", img:"https://images.pexels.com/photos/2233729/pexels-photo-2233729.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Marinated poultry skewers cooking on the grill", desc:"Thighs, drums, wings or breast, portioned how you cook. Great for the grill, the fryer or the pot.", note:"Mix and match the pieces you want, just ask."},
+      {nm:"For the Grill", tg:"Marinate-ready", img:"https://images.pexels.com/photos/106343/pexels-photo-106343.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Grilled chicken pieces served with fresh greens", desc:"Set up for skewers and the grill. We cut and clean it so all that is left is your marinade and the fire.", note:"Doing a cookout? Call ahead and we will have it ready."}
+    ]
+  };
+
+  var grid = document.getElementById("cutsGrid");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".cut-tab"));
+  var elImg=document.getElementById("cutImg"), elKind=document.getElementById("cutKind"),
+      elName=document.getElementById("cutName"), elDesc=document.getElementById("cutDesc"),
+      elNote=document.getElementById("cutNote");
+  var curCat="beef";
+
+  function show(item){
+    elImg.src=item.img; elImg.alt=item.alt;
+    elKind.textContent=item.tg;
+    elName.innerHTML=item.nm;
+    elDesc.textContent=item.desc;
+    elNote.innerHTML=item.note;
+    Array.prototype.slice.call(grid.children).forEach(function(b){b.classList.toggle("active", b.dataset.nm===item.nm)});
+  }
+
+  function render(cat){
+    curCat=cat; grid.innerHTML="";
+    DATA[cat].forEach(function(item,i){
+      var b=document.createElement("button");
+      b.className="cut"+(i===0?" active":"");
+      b.dataset.nm=item.nm;
+      b.innerHTML='<span class="nm">'+item.nm+'</span><span class="tg">'+item.tg+'</span>';
+      b.addEventListener("click",function(){show(item)});
+      b.addEventListener("mouseenter",function(){show(item)});
+      grid.appendChild(b);
+    });
+    show(DATA[cat][0]);
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(){
+      tabs.forEach(function(x){x.setAttribute("aria-selected","false")});
+      t.setAttribute("aria-selected","true");
+      render(t.dataset.cat);
+    });
+  });
+  render("beef");
+})();
+
+/* ---------- REVEAL ON SCROLL ---------- */
+(function(){
+  var els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return;}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});
+  },{threshold:.14,rootMargin:"0px 0px -8% 0px"});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
